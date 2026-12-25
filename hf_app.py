@@ -94,19 +94,23 @@ async function runQuery() {{
     ? {{ user_id: parseInt(document.getElementById('uid').value || '1', 10), top_k: topk }}
     : {{ gender: document.getElementById('gender').value, age: parseInt(document.getElementById('age').value, 10), occupation: parseInt(document.getElementById('occ').value || '7', 10), top_k: topk }};
   document.getElementById('meta').textContent = 'Querying FAISS index...';
-  const res = await fetch('/recommend', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify(body) }});
-  const data = await res.json();
-  if (!res.ok) {{
-    document.getElementById('meta').textContent = 'Error: ' + (data.detail || res.status);
-    return;
+  try {{
+    const res = await fetch('/recommend', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify(body) }});
+    const data = await res.json();
+    if (!res.ok) {{
+      document.getElementById('meta').textContent = 'Error: ' + (data.detail || res.status);
+      return;
+    }}
+    document.getElementById('meta').textContent = `Mode: ${{data.user_mode}} · Latency: ${{data.latency_ms.toFixed(2)}} ms · Returned: ${{data.recommendations.length}} movies`;
+    let html = '<table><thead><tr><th>#</th><th>Movie Title</th><th>Genres</th><th>Score</th></tr></thead><tbody>';
+    data.recommendations.forEach((r, i) => {{
+      html += `<tr><td class="mono">${{i+1}}</td><td><strong>${{r.title}}</strong></td><td><span class="tag">${{r.genres}}</span></td><td class="mono">${{r.score.toFixed(4)}}</td></tr>`;
+    }});
+    html += '</tbody></table>';
+    document.getElementById('results').innerHTML = html;
+  }} catch (err) {{
+    document.getElementById('meta').textContent = 'Fetch error: ' + err.message;
   }}
-  document.getElementById('meta').textContent = `Mode: ${{data.user_mode}} · Latency: ${{data.latency_ms.toFixed(2)}} ms · Returned: ${{data.recommendations.length}} movies`;
-  let html = '<table><thead><tr><th>#</th><th>Movie Title</th><th>Genres</th><th>Score</th></tr></thead><tbody>';
-  data.recommendations.forEach((r, i) => {{
-    html += `<tr><td class="mono">${{i+1}}</td><td><strong>${{r.title}}</strong></td><td><span class="tag">${{r.genres}}</span></td><td class="mono">${{r.score.toFixed(4)}}</td></tr>`;
-  }});
-  html += '</tbody></table>';
-  document.getElementById('results').innerHTML = html;
 }}
 runQuery();
 </script>
