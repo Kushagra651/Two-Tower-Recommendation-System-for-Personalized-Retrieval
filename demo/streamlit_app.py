@@ -332,7 +332,10 @@ st.markdown("""
 # ---------------------------------------------------------------------------
 # Tabs
 # ---------------------------------------------------------------------------
-from demo.story_map import STORY_MAP_HTML
+try:
+    from demo.story_map import STORY_MAP_HTML
+except ImportError:
+    from story_map import STORY_MAP_HTML
 
 tab1, tab2, tab3, tab4 = st.tabs(["◆  Retrieval", "⬡  Embedding Space", "▦  Model Metrics", "🗺  Story Map"])
 
