@@ -1,3 +1,14 @@
+---
+title: RecTower
+emoji: 🎯
+colorFrom: blue
+colorTo: gray
+sdk: gradio
+sdk_version: 5.9.1
+app_file: hf_app.py
+pinned: false
+---
+
 # Two-Tower Retrieval on MovieLens-1M: an Evaluation-First Build
 
 A movie retrieval system built from scratch: PyTorch two-tower model, honest full-catalog evaluation, fairly tuned baselines, FAISS retrieval, and a FastAPI + Docker serving layer.

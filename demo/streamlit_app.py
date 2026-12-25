@@ -18,7 +18,14 @@ import numpy as np
 import requests
 import streamlit as st
 
-API_URL = os.environ.get("API_URL", "http://localhost:8000")
+API_URL = os.environ.get("API_URL", "").strip()
+if not API_URL:
+    try:
+        API_URL = str(st.secrets.get("API_URL", "")).strip()
+    except Exception:
+        API_URL = ""
+if not API_URL:
+    API_URL = "http://localhost:8000"
 
 st.set_page_config(
     page_title="Two-Tower Retrieval System",
@@ -325,7 +332,9 @@ st.markdown("""
 # ---------------------------------------------------------------------------
 # Tabs
 # ---------------------------------------------------------------------------
-tab1, tab2, tab3 = st.tabs(["◆  Retrieval", "⬡  Embedding Space", "▦  Model Metrics"])
+from demo.story_map import STORY_MAP_HTML
+
+tab1, tab2, tab3, tab4 = st.tabs(["◆  Retrieval", "⬡  Embedding Space", "▦  Model Metrics", "🗺  Story Map"])
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -619,3 +628,6 @@ with tab3:
         p99 &lt;2ms (ANN lookup only)
         </div>
         """, unsafe_allow_html=True)
+
+with tab4:
+    st.markdown(STORY_MAP_HTML, unsafe_allow_html=True)
