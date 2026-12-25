@@ -53,6 +53,10 @@ def load_bundle(
     cfg = load_config(config_path)
     if id_maps_path is None:
         id_maps_path = os.path.join(cfg.data.processed_dir, cfg.data.id_maps_file)
+    if not os.path.exists(id_maps_path) and os.path.exists("serving_data/id_maps.json"):
+        id_maps_path = "serving_data/id_maps.json"
+    if not os.path.exists(interactions_csv) and os.path.exists("serving_data/processed_interactions.csv"):
+        interactions_csv = "serving_data/processed_interactions.csv"
 
     maps = json.load(open(id_maps_path))
     nu, ni = maps["num_users"], maps["num_items"]
