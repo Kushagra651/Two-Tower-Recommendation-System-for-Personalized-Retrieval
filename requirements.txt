@@ -1,16 +1,16 @@
 # --- Data handling ---
 pandas==2.2.2
-numpy==1.26.4
+numpy>=1.26.4
 
 # --- Modeling ---
-torch==2.3.0
+torch==2.8.0
 pytorch-lightning==2.2.4   # optional, remove if training loop is fully custom
 
 # --- Evaluation ---
 scikit-learn==1.4.2
 
 # --- Retrieval (ANN search) ---
-faiss-cpu==1.8.0           # use faiss-gpu instead only if you have CUDA set up
+faiss-cpu>=1.8.0           # use faiss-gpu instead only if you have CUDA set up
 
 # --- Serving ---
 fastapi==0.111.0
